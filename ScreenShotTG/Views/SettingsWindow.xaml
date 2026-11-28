@@ -1,0 +1,103 @@
+<Window x:Class="ScreenShotTG.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ScreenShot TG" Width="520" Height="760" MinHeight="520"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
+        Background="{StaticResource WindowBg}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" UseLayoutRounding="True">
+    <Grid Margin="18,14,18,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Статус подключения -->
+        <Border Grid.Row="0" Style="{StaticResource Card}">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse x:Name="ConnDot" Width="10" Height="10" Fill="#A0A0A0" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock x:Name="ConnText" Text="Подключение не проверено" FontSize="14" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock x:Name="LastSendText" Text="" FontSize="12" Foreground="{StaticResource TextSecondary}"
+                           Margin="18,4,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Telegram -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Telegram" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="Bot Token" Style="{StaticResource FieldLabel}" Margin="0,0,0,4" />
+                        <PasswordBox x:Name="TokenBox" />
+                        <TextBlock Text="Chat ID" Style="{StaticResource FieldLabel}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="ChatIdBox" />
+                            <Button x:Name="DetectBtn" Grid.Column="1" Content="Определить" Margin="8,0,0,0" Click="Detect_Click" />
+                        </Grid>
+                        <Button x:Name="CheckBtn" Content="Проверить подключение" HorizontalAlignment="Left"
+                                Margin="0,12,0,0" Click="Check_Click" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Захват -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Скриншот" Style="{StaticResource SectionTitle}" />
+                        <CheckBox x:Name="HotkeyEnabledBox" Content="Горячая клавиша включена" />
+                        <TextBlock Text="Сочетание клавиш (кликните и нажмите нужные клавиши)" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="HotkeyBox" IsReadOnly="True" IsReadOnlyCaretVisible="False" Cursor="Arrow"
+                                 PreviewKeyDown="Hotkey_PreviewKeyDown"
+                                 GotKeyboardFocus="Hotkey_GotFocus" LostKeyboardFocus="Hotkey_LostFocus" />
+                        <TextBlock x:Name="HotkeyHint" FontSize="12" Foreground="{StaticResource TextSecondary}"
+                                   Margin="0,4,0,0" TextWrapping="Wrap" />
+                        <TextBlock Text="Монитор" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="MonitorBox" DisplayMemberPath="Title" />
+                        <TextBlock Text="Формат изображения" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="FormatBox" SelectionChanged="Format_Changed">
+                            <ComboBoxItem Content="PNG (без потерь)" Tag="Png" />
+                            <ComboBoxItem Content="JPEG (меньше размер)" Tag="Jpeg" />
+                        </ComboBox>
+                        <StackPanel x:Name="QualityPanel">
+                            <TextBlock x:Name="QualityLabel" Style="{StaticResource FieldLabel}" />
+                            <Slider x:Name="QualitySlider" Minimum="40" Maximum="100" TickFrequency="5"
+                                    IsSnapToTickEnabled="True" ValueChanged="Quality_Changed" />
+                        </StackPanel>
+                        <CheckBox x:Name="AsDocumentBox" Margin="0,10,0,0"
+                                  Content="Отправлять как файл (без сжатия Telegram, исходный размер)" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Система -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Система" Style="{StaticResource SectionTitle}" />
+                        <CheckBox x:Name="AutostartBox" Content="Запускать вместе с Windows" />
+                        <CheckBox x:Name="NotifyBox" Content="Показывать уведомления Windows после отправки" />
+                        <CheckBox x:Name="SoundBox" Content="Звуковые уведомления" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2">
+            <TextBlock Text="Тестовый скриншот и повторная отправка используют сохранённые настройки. Окно на время снимка сворачивается."
+                       FontSize="11" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="2,0,0,8" />
+            <DockPanel LastChildFill="False">
+                <Button x:Name="TestBtn" Content="Тестовый скриншот" DockPanel.Dock="Left" Click="Test_Click" />
+                <Button x:Name="RetryBtn" Content="Повторить отправку" DockPanel.Dock="Left" Margin="8,0,0,0"
+                        Visibility="Collapsed" Click="Retry_Click" />
+                <Button x:Name="SaveBtn" Content="Сохранить" DockPanel.Dock="Right" Style="{StaticResource AccentButton}"
+                        Click="Save_Click" />
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>
